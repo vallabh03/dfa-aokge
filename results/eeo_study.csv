@@ -1,0 +1,4 @@
+variant,mean_final_fitness,std_final_fitness,best_final_fitness,mean_time_ms
+EEO,0.99365,0.00252,0.99625,781.1
+EO,0.99115,0.00389,0.99551,349.8
+RAND,0.99442,0.00097,0.99533,307.7

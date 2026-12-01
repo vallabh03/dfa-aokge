@@ -1,0 +1,17 @@
+running benchmark for users=[10, 20, 30, 40, 50], file=64 KB, MHE group=2048 bits
+  users= 10  RT=  136.85ms  EIT=  244.88ms  EVT=   95.76ms  KGT=  289.72ms  ET=  264.39ms  DT=  304.95ms
+  users= 20  RT=  145.22ms  EIT=  118.98ms  EVT=  105.68ms  KGT=  299.39ms  ET=  277.63ms  DT=  320.92ms
+  users= 30  RT=  136.41ms  EIT=  152.85ms  EVT=  101.42ms  KGT=  265.62ms  ET=  264.23ms  DT=  299.08ms
+  users= 40  RT=   70.62ms  EIT=   50.32ms  EVT=   70.93ms  KGT=  148.45ms  ET=  133.12ms  DT=  151.16ms
+  users= 50  RT=   68.69ms  EIT=   74.86ms  EVT=   67.34ms  KGT=  136.63ms  ET=  140.57ms  DT=  145.74ms
+Matplotlib is building the font cache; this may take a moment.
+
+|   users |     RT |    EIT |    EVT |    KGT |     ET |     DT |
+|---------|--------|--------|--------|--------|--------|--------|
+|      10 | 136.85 | 244.88 |  95.76 | 289.72 | 264.39 | 304.95 |
+|      20 | 145.22 | 118.98 | 105.68 | 299.39 | 277.63 | 320.92 |
+|      30 | 136.41 | 152.85 | 101.42 | 265.62 | 264.23 | 299.08 |
+|      40 |  70.62 |  50.32 |  70.93 | 148.45 | 133.12 | 151.16 |
+|      50 |  68.69 |  74.86 |  67.34 | 136.63 | 140.57 | 145.74 |
+
+CSV and chart written to C:\Users\HP\OneDrive\Desktop\New folder\results

@@ -1,0 +1,83 @@
+
+==============================================================================
+1. Registration with the authentication server (SBVM credentials)
+==============================================================================
+alice registered -> ID, secret code, circle origin & radius returned to her
+   secret code: f738253b...  origin: (7210299671..., 8661452696...)
+
+==============================================================================
+2. SBVM authentication: time-stamped point on the user's secret circle
+==============================================================================
+   request -> ID=alice TS=1796101493736 point=(634735745614..., 108555695747...)
+   accepted; session token a3d1fddc26cf4f4c... expires at 1796105093
+   wrong password: rejected (invalid password)
+   replayed request: rejected (replayed time stamp)
+
+==============================================================================
+3. Custodians receive multikey homomorphic encryption key pairs (EEO seeded)
+==============================================================================
+   investigator  pk = a05adcaff84cf3a6e96750c3...
+   auditor       pk = 86b5985c5bfdbe5dd4e91e44...
+   court         pk = 86f39f9eabd1d94e46de42e4...
+
+==============================================================================
+4. Evidence collection from a local source
+==============================================================================
+   2 files packaged, 201750 bytes, sha256 4ecba5475d2705f5...
+
+==============================================================================
+5. Store: EEO key -> AES-256-GCM -> shards to peers -> MHE wrap -> ledger block
+==============================================================================
+   evidence id dd7e3f4f20514e43; block #1 0001420f0efb1927...; 4 shards; key fitness 0.9880
+   timings (ms): auth_check=0.0, key_generation=228.4, encryption=2.5, distribution=9.5, mhe_wrap=266.2, ledger_insert=315.3
+   peer directories now hold:
+      peer_0: 2 shard files
+      peer_1: 2 shard files
+      peer_2: 2 shard files
+      peer_3: 2 shard files
+
+==============================================================================
+6. Verification without any secret key (EVT)
+==============================================================================
+   chain_ok=True block_seal_ok=True manifest_ok=True shards_ok=True merkle_ok=True  -> VERIFIED (26.0 ms)
+
+==============================================================================
+7. Retrieval needs ALL custodians (multikey decryption)
+==============================================================================
+   with 2 of 3 keys: cannot unwrap data key: missing decryption shares for ['court']
+   with 3 of 3 keys: 215040 bytes recovered, identical to original: True
+   timings (ms): auth_check=0.0, collection=4.4, mhe_unwrap=452.7, decryption=0.2, verify.verification=6.5
+
+==============================================================================
+8. Homomorphic audit: totals computed on ciphertexts, decrypted jointly
+==============================================================================
+   {"case_id": "CASE-2025-017", "references": ["auditor", "court", "investigator"], "ciphertexts_combined": 2, "evidence_count": 2, "total_size_kb": 279}
+
+==============================================================================
+9. Tamper detection: an attacker overwrites one shard replica on peer_0
+==============================================================================
+   verify -> FAILED: ['1 shard replica(s) missing or tampered']
+   retrieve still succeeds from the healthy replica; notes: ['shard f7c85236a2ba restored on peer_0']
+   re-verify after self-healing -> VERIFIED
+
+==============================================================================
+10. Tamper detection: ledger block edited on disk
+==============================================================================
+   chain integrity after edit: BROKEN
+      - block 1: hash mismatch (contents altered)
+      - block 1: SBVM seal invalid
+   retrieval refused: integrity verification failed: block 1: hash mismatch (contents altered); block 1: SBVM se...
+
+==============================================================================
+11. Chain of custody (immutable, from the ledger)
+==============================================================================
+   block   1  EVIDENCE         alice    
+   block   2  STORE            alice    215040 bytes from laptop_evidence.tar
+   block   3  VERIFY           alice    ok
+   block   4  RETRIEVE-DENIED  alice    missing decryption shares for ['court']
+   block   5  RETRIEVE         alice    by custodians ['auditor', 'court', 'investigator']
+   block   8  VERIFY           alice    1 shard replica(s) missing or tampered
+   block   9  RETRIEVE         alice    by custodians ['auditor', 'court', 'investigator']
+   block  10  VERIFY           alice    ok
+
+Demo store left at: C:\Users\HP\OneDrive\Desktop\New folder\storage_demo_1796101492  (ledger.json, peers/, evidence/, cas/)

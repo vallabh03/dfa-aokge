@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfa-aokge"
+version = "1.0.0"
+description = "DFA-AOKGE: secure digital-forensic storage with SBVM authentication, EEO optimal key generation and multikey homomorphic encryption (local storage edition, 2025)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy>=1.24", "cryptography>=41", "tabulate>=0.9"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+dfa-aokge = "dfa_aokge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dfa_aokge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

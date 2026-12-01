@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dfa-dashboard",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "dfa_aokge", "--root", "C:/dfa_store_dev", "serve", "--port", "5000"],
+      "port": 5000
+    }
+  ]
+}

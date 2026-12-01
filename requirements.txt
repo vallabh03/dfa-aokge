@@ -1,0 +1,6 @@
+numpy>=1.24
+cryptography>=41
+tabulate>=0.9
+matplotlib>=3.7      # optional: benchmark charts
+pytest>=7           # tests
+flask>=3.0         # web dashboard (python -m dfa_aokge serve)
